@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    color: #483d8b;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 4px solid transparent;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    animation: fadeIn 2s ease both;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+    opacity: 1;
+}
+
+.gallery img.selected {
+    border: 4px solid #6c4bd1;
+    transform: scale(1.05);
+    opacity: 1;
+    box-shadow: 0 5px 18px rgba(108, 75, 209, 0.4);
+}
+
+#message {
+    margin-top: 25px;
+    font-weight: bold;
+    color: #483d8b;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 650px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
